@@ -1,0 +1,227 @@
+[
+    {
+        "id": "6a0d17f53d83f372",
+        "type": "tab",
+        "label": "Level 1 - Monitoring & Kontrol",
+        "disabled": false,
+        "info": "Dashboard Level 1 challenge IoT"
+    },
+    {
+        "id": "d3350db8f7221441",
+        "type": "mqtt in",
+        "z": "6a0d17f53d83f372",
+        "name": "Terima Suhu DHT22",
+        "topic": "iot/2410010199/sensor/suhu",
+        "qos": "0",
+        "datatype": "auto-detect",
+        "broker": "mqtt_broker_emqx_2410010199",
+        "nl": false,
+        "rap": true,
+        "rh": 0,
+        "inputs": 0,
+        "x": 350,
+        "y": 140,
+        "wires": [
+            [
+                "68b5f8a07b8318c2"
+            ]
+        ]
+    },
+    {
+        "id": "68b5f8a07b8318c2",
+        "type": "function",
+        "z": "6a0d17f53d83f372",
+        "name": "Ubah suhu ke angka",
+        "func": "const suhu = Number(msg.payload);\nif (Number.isFinite(suhu)) {\n    msg.payload = suhu;\n    return msg;\n}\nreturn null;",
+        "outputs": 1,
+        "timeout": 0,
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 860,
+        "y": 160,
+        "wires": [
+            [
+                "0dd560bb3257dae2"
+            ]
+        ]
+    },
+    {
+        "id": "89f70d54ec68f9a7",
+        "type": "mqtt out",
+        "z": "6a0d17f53d83f372",
+        "name": "Kirim Perintah LED",
+        "topic": "iot/2410010199/aktuator/led",
+        "qos": "",
+        "retain": "",
+        "respTopic": "",
+        "contentType": "",
+        "userProps": "",
+        "correl": "",
+        "expiry": "",
+        "broker": "mqtt_broker_emqx_2410010199",
+        "x": 730,
+        "y": 240,
+        "wires": []
+    },
+    {
+        "id": "ce4a6d3dad902d54",
+        "type": "mqtt in",
+        "z": "6a0d17f53d83f372",
+        "name": "Terima Status LED",
+        "topic": "iot/2410010199/status/led",
+        "qos": "0",
+        "datatype": "auto-detect",
+        "broker": "mqtt_broker_emqx_2410010199",
+        "nl": false,
+        "rap": true,
+        "rh": 0,
+        "inputs": 0,
+        "x": 350,
+        "y": 340,
+        "wires": [
+            [
+                "189c3d1521388250"
+            ]
+        ]
+    },
+    {
+        "id": "0dd560bb3257dae2",
+        "type": "ui_gauge",
+        "z": "6a0d17f53d83f372",
+        "name": "Gauge Suhu",
+        "group": "ui_group_monitor_2410010199",
+        "order": 1,
+        "width": 6,
+        "height": 4,
+        "gtype": "gage",
+        "title": "Suhu DHT22",
+        "label": "°C",
+        "format": "{{value}}",
+        "min": 0,
+        "max": "50",
+        "colors": [
+            "#00b500",
+            "#e6e600",
+            "#ca3838"
+        ],
+        "seg1": "25",
+        "seg2": "35",
+        "className": "",
+        "x": 570,
+        "y": 60,
+        "wires": []
+    },
+    {
+        "id": "a719980280d99f18",
+        "type": "ui_switch",
+        "z": "6a0d17f53d83f372",
+        "name": "Switch LED",
+        "label": "LED GPIO 2",
+        "tooltip": "Nyalakan atau matikan LED",
+        "group": "ui_group_control_2410010199",
+        "order": 1,
+        "width": 6,
+        "height": 1,
+        "passthru": true,
+        "decouple": "false",
+        "topic": "",
+        "topicType": "str",
+        "style": "",
+        "onvalue": "ON",
+        "onvalueType": "str",
+        "offvalue": "OFF",
+        "offvalueType": "str",
+        "x": 350,
+        "y": 240,
+        "wires": [
+            [
+                "89f70d54ec68f9a7"
+            ]
+        ]
+    },
+    {
+        "id": "189c3d1521388250",
+        "type": "ui_text",
+        "z": "6a0d17f53d83f372",
+        "group": "ui_group_control_2410010199",
+        "order": 2,
+        "width": 6,
+        "height": 1,
+        "name": "Status LED",
+        "label": "Status LED",
+        "format": "{{msg.payload}}",
+        "layout": "row-spread",
+        "className": "",
+        "x": 750,
+        "y": 320,
+        "wires": []
+    },
+    {
+        "id": "mqtt_broker_emqx_2410010199",
+        "type": "mqtt-broker",
+        "name": "EMQX Public",
+        "broker": "broker.emqx.io",
+        "port": "1883",
+        "clientid": "NR_2410010199",
+        "autoConnect": true,
+        "usetls": false,
+        "protocolVersion": "4",
+        "keepalive": "60",
+        "cleansession": true,
+        "autoUnsubscribe": true,
+        "birthTopic": "",
+        "birthQos": "0",
+        "birthPayload": "",
+        "birthMsg": {},
+        "closeTopic": "",
+        "closeQos": "0",
+        "closePayload": "",
+        "closeMsg": {},
+        "willTopic": "",
+        "willQos": "0",
+        "willPayload": "",
+        "willMsg": {},
+        "userProps": "",
+        "sessionExpiry": ""
+    },
+    {
+        "id": "ui_group_monitor_2410010199",
+        "type": "ui_group",
+        "name": "Monitoring Suhu",
+        "tab": "ui_tab_level1_2410010199",
+        "order": 1,
+        "disp": true,
+        "width": "6",
+        "collapse": false,
+        "className": ""
+    },
+    {
+        "id": "ui_group_control_2410010199",
+        "type": "ui_group",
+        "name": "Kontrol LED",
+        "tab": "ui_tab_level1_2410010199",
+        "order": 2,
+        "disp": true,
+        "width": "6",
+        "collapse": false,
+        "className": ""
+    },
+    {
+        "id": "ui_tab_level1_2410010199",
+        "type": "ui_tab",
+        "name": "Monitoring IoT",
+        "icon": "dashboard",
+        "disabled": false,
+        "hidden": false
+    },
+    {
+        "id": "5fde87bff73660ca",
+        "type": "global-config",
+        "env": [],
+        "modules": {
+            "node-red-dashboard": "3.6.6"
+        }
+    }
+]
