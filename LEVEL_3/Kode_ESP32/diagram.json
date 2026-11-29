@@ -1,0 +1,58 @@
+{
+  "version": 1,
+  "author": "maulida rahmah",
+  "editor": "wokwi",
+  "parts": [
+    { "type": "board-esp32-devkit-c-v4", "id": "esp", "top": -38.4, "left": 100.84, "attrs": {} },
+    {
+      "type": "wokwi-dht22",
+      "id": "dht1",
+      "top": -18.9,
+      "left": -15,
+      "attrs": { "temperature": "43.5" }
+    },
+    { "type": "wokwi-led", "id": "led1", "top": 34.8, "left": 282.2, "attrs": { "color": "red" } },
+    {
+      "type": "wokwi-resistor",
+      "id": "r1",
+      "top": 90.35,
+      "left": 230.4,
+      "attrs": { "value": "220" }
+    },
+    {
+      "type": "wokwi-buzzer",
+      "id": "bz1",
+      "top": -122.4,
+      "left": 280.2,
+      "attrs": { "volume": "0.1" }
+    },
+    { "type": "wokwi-servo", "id": "servo1", "top": -165.2, "left": 86.4, "attrs": {} }
+  ],
+  "connections": [
+    [ "esp:TX", "$serialMonitor:RX", "", [] ],
+    [ "esp:RX", "$serialMonitor:TX", "", [] ],
+    [ "dht1:VCC", "esp:3V3", "red", [ "v57.6", "h76.8", "v-163.2" ] ],
+    [ "dht1:GND", "esp:GND.1", "black", [ "v0" ] ],
+    [ "esp:2", "r1:1", "green", [ "h0" ] ],
+    [ "led1:C", "r1:2", "green", [ "v0" ] ],
+    [ "led1:A", "esp:GND.2", "green", [ "v0", "h28.8", "v-76.8" ] ],
+    [
+      "esp:15",
+      "dht1:SDA",
+      "green",
+      [ "v0", "h28.8", "v48", "h0", "v0", "h-240", "v0", "h-19.2" ]
+    ],
+    [ "bz1:2", "esp:4", "black", [ "v163.2", "h-58", "v-9.6" ] ],
+    [
+      "bz1:1",
+      "esp:GND.3",
+      "green",
+      [ "v9.6", "h28.8", "v9.6", "h-96", "v57.6", "h-28.8", "v9.6" ]
+    ],
+    [ "servo1:PWM", "servo1:V+", "green", [ "v-9.5" ] ],
+    [ "servo1:PWM", "esp:13", "green", [ "h-19.2", "v0.2" ] ],
+    [ "servo1:V+", "esp:5V", "red", [ "h-48", "v0.1", "h19.2", "v259.2", "h38.4" ] ],
+    [ "servo1:GND", "esp:GND.3", "black", [ "h144", "v57.6", "h48", "v96" ] ]
+  ],
+  "dependencies": {}
+}
